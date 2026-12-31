@@ -1,6 +1,7 @@
 const userModel = require("../models/user.model")
 const UserModel = require("../models/user.model")
 const jwt = require("jsonwebtoken")
+const emailService = require ("../services/email.service")
 
 const cookieOptions = {
   httpOnly: true,
@@ -38,6 +39,8 @@ async function userRegisterController(req, res) {
     },
     token
   })
+
+  await emailService.sendRegistrationEmail(user.email, user.name)
 }
 
 //login
